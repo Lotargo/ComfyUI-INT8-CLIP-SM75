@@ -73,6 +73,8 @@ Measured on **RTX 2070 Super Mobile (8 GiB, SM75)**, PyTorch `2.13.0+cu130`, `co
 | Medium (`271 tok`) | `563.4 ms` | **`185.8 ms`** | **3.03x** | `1.58%` | **`0.99996`** |
 | Long (`1104 tok`) | `1860.9 ms` | **`553.6 ms`** | **3.36x** | `1.16%` | **`0.99994`** |
 
+Multimodal image-grounded encoding (Qwen3-VL-4B with vision tokens, e.g. `Krea2EditGroundedEncode` at `768 px`, end-to-end warm median including vision tower): **`1.647 s -> 0.835 s` (1.97x speedup)**, keeping `37.43 dB` PSNR (`1.86` MAE/255) on matched 12-step edit renders.
+
 Unpatched CLIP branches sharing the same loaded weights remain **100% bit-exact** (`torch.equal == True`).
 
 ## Controls

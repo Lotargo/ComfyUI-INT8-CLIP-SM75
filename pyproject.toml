@@ -1,7 +1,7 @@
 [project]
 name = "int8-clip-sm75"
 description = "Per-CLIP SM75 W8A16 FP16 Tensor Core accelerator for ConvRot256 INT8 text encoders in ComfyUI (e.g. Qwen3-VL-4B INT8)."
-version = "0.1.0"
+version = "0.1.1"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []

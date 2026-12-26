@@ -90,6 +90,26 @@ def _instrument_backbone(inner) -> int:
 
     inner.embed_tokens.forward = gated_embed_fwd
 
+    # 1b. Multimodal embeds (text + vision tokens) arrive pre-built in FP32 from sd1_clip;
+    # cast them to FP16 at backbone entry when active so INT8 layers use FP16 Tensor Cores.
+    orig_inner_fwd = inner.forward
+
+    @functools.wraps(orig_inner_fwd)
+    def gated_inner_fwd(*args, **kwargs):
+        st = _ACTIVE_STATE_VAR.get()
+        if st is not None:
+            embeds = kwargs.get("embeds")
+            if embeds is not None and embeds.is_cuda and embeds.dtype != torch.float16:
+                kwargs = dict(kwargs)
+                kwargs["embeds"] = embeds.to(torch.float16)
+            elif len(args) >= 3 and isinstance(args[2], torch.Tensor):
+                emb = args[2]
+                if emb.is_cuda and emb.dtype != torch.float16:
+                    args = (*args[:2], emb.to(torch.float16), *args[3:])
+        return orig_inner_fwd(*args, **kwargs)
+
+    inner.forward = gated_inner_fwd
+
     # 2. Wrap ConvRot256 INT8 linear projections
     wrapped = 0
     for mod in inner.modules():
