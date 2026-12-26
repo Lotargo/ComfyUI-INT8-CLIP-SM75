@@ -1,0 +1,17 @@
+[project]
+name = "int8-clip-sm75"
+description = "Per-CLIP SM75 W8A16 FP16 Tensor Core accelerator for ConvRot256 INT8 text encoders in ComfyUI (e.g. Qwen3-VL-4B INT8)."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Lotargo/ComfyUI-INT8-CLIP-SM75"
+Documentation = "https://github.com/Lotargo/sm75-quant-lab"
+
+[tool.comfy]
+# Set your registered @handle from https://registry.comfy.org before running `comfy node publish`.
+# PublisherId = "<your-comfy-registry-id>"
+DisplayName = "INT8 CLIP Fast (SM75)"
+Icon = ""
